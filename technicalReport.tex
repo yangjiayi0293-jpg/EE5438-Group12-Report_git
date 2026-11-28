@@ -1,0 +1,82 @@
+%=====================================================================
+%  EE5438 Applied Deep Learning — Group 12
+%  Technical Report (self-contained LaTeX template)
+%
+%  Compile (Overleaf or local, Biber backend):
+%      pdflatex -> biber -> pdflatex -> pdflatex
+%
+%  NOTE ON THE ORIGINAL COURSE TEMPLATE:
+%  The course template originally did
+%      \input{./latexGoodPractices/preamble}
+%  That folder (preamble.tex, exampleReferences.bib, header logos)
+%  was not included in the hand-out. This file therefore inlines an
+%  equivalent preamble below so the project compiles out of the box.
+%  If you later obtain the official latexGoodPractices folder from the
+%  course GitHub, you may replace the Preamble block with the original
+%  \input line and restore the original logo files.
+%=====================================================================
+\documentclass[12pt,letterpaper,oneside]{article}
+
+% ------------------------- Preamble ---------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabu}
+\usepackage{caption}
+\usepackage{sectsty}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+
+% Fallback in case the lipsum package is not installed.
+\providecommand{\lightlipsum}[1]{}
+
+% ------------------------- FILL THIS SECTION ------------------------
+\newcommand{\reportTitle}{Research on Low-cost IMU Time-series Vibration
+Event Classification Based on Lightweight Deep Learning}
+\newcommand{\reportAuthors}{YANG Jiayi, YAO Liyun, HAN Qiuchi,
+CHEUNG YuetLam, LIN Hanwen}
+\newcommand{\reportCourse}{EE5438 Applied Deep Learning, City University of Hong Kong}
+\newcommand{\reportDate}{\today}
+\newcommand{\reportVersions}{
+0.1 & \today & Initial report draft %\\
+%1.0 & Month Day, Year & Final submission
+}
+\addbibresource{references.bib}
+% ---------------------------------------------------------------------
+
+% ------------------------- Style ------------------------------------
+\input{technicalReportStyle.tex}
+
+%=====================================================================
+\begin{document}
+
+\makeCustomTitle
+\thispagestyle{titlePage}
+
+% ------------------------- Abstract ---------------------------------
+\input{sections/00_abstract}
+
+% ------------------------- Body -------------------------------------
+\input{sections/01_introduction}
+\input{sections/02_definitions}
+\input{sections/03_dataset}
+\input{sections/04_methods}
+\input{sections/05_setup}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+% ------------------------- References -------------------------------
+\printbibliography
+
+% ------------------------- Appendix A (REQUIRED) --------------------
+\input{sections/appendixA_contributions}
+
+\end{document}
